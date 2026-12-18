@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #f7f3ec;
+  --color-sand: #e9e0d3;
+  --color-espresso: #29231f;
+  --color-espresso-soft: #3a322c;
+  --color-gold: #b69a6a;
+  --color-gold-deep: #8f7647;
+  --color-taupe: #8a7d70;
+
+  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-ivory text-espresso font-sans font-light;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: white;
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+@utility container-lux {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14;
+  }
+@utility eyebrow {
+    @apply font-sans text-[11px] font-normal uppercase tracking-[0.32em];
+  }
+@utility display {
+    @apply font-serif font-light leading-[0.95] tracking-[-0.01em];
+  }
+@utility btn {
+    @apply inline-flex items-center justify-center gap-3 px-7 py-4 text-[11px] uppercase tracking-[0.28em] transition-all duration-500;
+  }
+@utility btn-dark {
+    @apply btn bg-espresso text-ivory hover:bg-gold;
+  }
+@utility btn-gold {
+    @apply btn bg-gold text-white hover:bg-espresso;
+  }
+@utility btn-line {
+    @apply btn border border-espresso/30 text-espresso hover:border-espresso hover:bg-espresso hover:text-ivory;
+  }
+@utility btn-line-light {
+    @apply btn border border-white/40 text-white hover:bg-white hover:text-espresso;
+  }
+@utility link-lux {
+    @apply relative inline-block pb-1 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100;
+  }
+@utility field {
+    @apply w-full border-0 border-b border-espresso/20 bg-transparent px-0 py-3 text-[15px] placeholder:text-taupe/70 focus:border-gold focus:outline-none focus:ring-0;
+  }
+@utility label {
+    @apply eyebrow text-taupe;
+  }
+
+.img-shimmer {
+  background: linear-gradient(110deg, #e9e0d3 30%, #f2ebe1 50%, #e9e0d3 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+@keyframes drift {
+  from { transform: scale(1.06) translate3d(0, 0, 0); }
+  to { transform: scale(1.16) translate3d(-1.5%, -1%, 0); }
+}
+.animate-drift { animation: drift 24s var(--ease-lux) infinite alternate; }
+
+@keyframes scrollline {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.animate-scrollline { animation: scrollline 2.4s var(--ease-lux) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
